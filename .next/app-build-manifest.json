@@ -1,0 +1,186 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/app/_not-found/page-7ea5c92619c85ddd.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/css/0bbd16b783ec6c0f.css",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/layout-69f7c56bf180c77e.js"
+    ],
+    "/agb/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/agb/page-a705b080163045d8.js"
+    ],
+    "/angebote/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/angebote/page-0c4ae52d8e3f23e6.js"
+    ],
+    "/blog/autoaufbereitung-kosten/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/blog/autoaufbereitung-kosten/page-51f176b5632fabc8.js"
+    ],
+    "/blog/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/blog/page-02757c8e15bc382f.js"
+    ],
+    "/buchen/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/app/buchen/page-70a0337744fe6c1c.js"
+    ],
+    "/datenschutz/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/datenschutz/page-7cfc0a7cf2ef7149.js"
+    ],
+    "/impressum/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/impressum/page-fd326495534b48d6.js"
+    ],
+    "/leasingrueckgabe/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/leasingrueckgabe/page-cc7170274c384338.js"
+    ],
+    "/leistungen/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/leistungen/page-ddfaa55b084c1315.js"
+    ],
+    "/kontakt/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/kontakt/page-51fe40ddbf9bd3f3.js"
+    ],
+    "/leistungen/pflege-detailing/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/leistungen/pflege-detailing/page-bbdc1b72400d829b.js"
+    ],
+    "/leistungen/schutz-versiegelung/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/leistungen/schutz-versiegelung/page-4772fe7ebcd4aadf.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/page-d45d33701d376395.js"
+    ],
+    "/standort/auetal/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/standort/auetal/page-3b9a0c0bef083f1c.js"
+    ],
+    "/standort/bueckeburg/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/standort/bueckeburg/page-780ea388032ee95b.js"
+    ],
+    "/standort/hannover/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/standort/hannover/page-c8600eefc95c3462.js"
+    ],
+    "/standort/obernkirchen/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/standort/obernkirchen/page-93a5613f686c7e24.js"
+    ],
+    "/standort/rinteln/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/standort/rinteln/page-cd10f5667daf50aa.js"
+    ],
+    "/standort/stadthagen/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/standort/stadthagen/page-f6b5ec57b3920b3f.js"
+    ],
+    "/test-client/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/app/test-client/page-f207f53ae6baded9.js"
+    ],
+    "/ueber-uns/page": [
+      "static/chunks/webpack-c226fa8557552080.js",
+      "static/chunks/fd9d1056-cce117dc4e21e608.js",
+      "static/chunks/117-cfa0812afb5fd645.js",
+      "static/chunks/main-app-54106e5987097651.js",
+      "static/chunks/972-39a0f91dc2dc24ca.js",
+      "static/chunks/app/ueber-uns/page-b87e58ba5937a048.js"
+    ]
+  }
+}

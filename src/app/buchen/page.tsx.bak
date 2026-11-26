@@ -1,0 +1,375 @@
+'use client'
+
+import React from 'react'
+import { useState } from 'react'
+import { Calendar, Clock, Car, CheckCircle, Loader2, AlertCircle, Send } from 'lucide-react'
+
+const services = [
+  { value: 'pflege-detailing', label: 'Pflege & Detailing' },
+  { value: 'schutz-versiegelung', label: 'Schutz & Versiegelung' },
+  { value: 'folierung', label: 'Folierung & Design' },
+  { value: 'smart-repair', label: 'Smart Repair' },
+  { value: 'tuning-individualisierung', label: 'Tuning & Individualisierung' },
+  { value: 'nachruestung', label: 'Nachrüstung & Technik' },
+  { value: 'security', label: 'Security & Fahrzeugschutz' },
+  { value: 'werterhalt', label: 'Werterhalt' },
+  { value: 'raeder-zubehoer', label: 'Räder & Zubehör' },
+  { value: 'leasingrueckgabe', label: 'Leasingrückgabe' },
+  { value: 'beratung', label: 'Persönliche Beratung' },
+  { value: 'mehrere', label: 'Mehrere Leistungen' },
+]
+
+const timeSlots = [
+  '08:00', '08:30', '09:00', '09:30', '10:00', '10:30',
+  '11:00', '11:30', '12:00', '12:30', '13:00', '13:30',
+  '14:00', '14:30', '15:00', '15:30', '16:00', '16:30',
+  '17:00', '17:30'
+]
+
+const generateDates = () => {
+  const dates = []
+  const today = new Date()
+  for (let i = 1; i <= 30; i++) {
+    const date = new Date(today)
+    date.setDate(today.getDate() + i)
+    if (date.getDay() !== 0) {
+      dates.push(date.toISOString().split('T')[0])
+    }
+  }
+  return dates
+}
+
+const dates = generateDates()
+
+export default function BuchenPage() {
+  const [step, setStep] = useState(1)
+  const [formData, setFormData] = useState({
+    service: '',
+    date: '',
+    time: '',
+    name: '',
+    email: '',
+    phone: '',
+    vehicle: '',
+    licensePlate: '',
+    notes: '',
+    privacy: false,
+  })
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [errors, setErrors] = useState<Record<string, string>>({})
+
+  const validateStep1 = () => {
+    const newErrors: Record<string, string> = {}
+    if (!formData.service) newErrors.service = 'Bitte wählen Sie eine Leistung'
+    if (!formData.date) newErrors.date = 'Bitte wählen Sie ein Datum'
+    if (!formData.time) newErrors.time = 'Bitte wählen Sie eine Uhrzeit'
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const validateStep2 = () => {
+    const newErrors: Record<string, string> = {}
+    if (!formData.name.trim()) newErrors.name = 'Name ist erforderlich'
+    if (!formData.email.trim()) newErrors.email = 'E-Mail ist erforderlich'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Ungültige E-Mail-Adresse'
+    if (!formData.phone.trim()) newErrors.phone = 'Telefonnummer ist erforderlich'
+    if (!formData.vehicle.trim()) newErrors.vehicle = 'Fahrzeugtyp ist erforderlich'
+    if (!formData.privacy) newErrors.privacy = 'Sie müssen der Datenschutzerklärung zustimmen'
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value, type } = e.target
+    if (type === 'checkbox') {
+      setFormData(prev => ({ ...prev, [name]: (e.target as HTMLInputElement).checked }))
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }))
+    }
+    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!validateStep2()) return
+
+    setStatus('submitting')
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      setStatus('success')
+      setStep(3)
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <div>
+      <section className="page-intro">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Brotkrümelnavigation">
+            <ol>
+              <li><a href="/" className="hover:text-primary-600">Startseite</a></li>
+              <li><span aria-current="page">Termin buchen</span></li>
+            </ol>
+          </nav>
+          <p className="eyebrow"><span></span>DEIN TERMIN BEI WAGENSTOLZ</p>
+          <h1>Ausgewählt.<br /><span>Direkt gebucht.</span></h1>
+          <p>Leistung wählen, freie Annahmezeit finden, verbindlich buchen. Deine Bestätigung mit Buchungsnummer erscheint direkt auf dem Bildschirm. Arbeitsumfang und Fertigstellung vereinbaren wir persönlich.</p>
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="container max-w-3xl">
+          {/* Progress indicator */}
+          <div className="flex items-center justify-center gap-4 mb-12">
+            {[1, 2, 3].map((s) => (
+              <div key={s} className="flex items-center gap-2">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${
+                  s < step ? 'bg-primary-600 text-white' :
+                  s === step ? 'bg-primary-600 text-white ring-4 ring-primary-200' :
+                  'bg-dark-200 text-dark-500'
+                }`}>
+                  {s < step ? <CheckCircle className="w-5 h-5" /> : s}
+                </div>
+                <span className={`hidden sm:block text-sm font-medium ${s <= step ? 'text-dark-900' : 'text-dark-400'}`}>
+                  {s === 1 && 'Leistung & Zeit'}
+                  {s === 2 && 'Deine Daten'}
+                  {s === 3 && 'Bestätigung'}
+                </span>
+                {s < 3 && <div className={`hidden sm:block h-1 w-16 ${s < step ? 'bg-primary-600' : 'bg-dark-200'}`} />}
+              ))}
+            </div>
+          </div>
+
+          {status === 'success' && step === 3 && (
+            <div className="text-center py-16 reveal">
+              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="w-10 h-10 text-green-600" />
+              </div>
+              <h2 className="text-3xl font-bold text-dark-900 mb-4">Termin bestätigt!</h2>
+              <p className="text-lg text-dark-600 mb-8 max-w-xl mx-auto">
+                Deine Buchung ist eingetroffen. Du erhältst in Kürze eine Bestätigung per E-Mail mit deiner Buchungsnummer.
+                Wir melden uns bei dir, um den Arbeitsumfang und die Fertigstellung abzustimmen.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/" className="btn-primary">Zur Startseite</a>
+                <a href="/kontakt/" className="btn-secondary">Weitere Fragen</a>
+              </div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <form onSubmit={(e) => { e.preventDefault(); if (validateStep1()) setStep(2); }} className="space-y-8">
+              <div className="reveal">
+                <label className="block text-sm font-medium text-dark-700 mb-3">Leistung wählen *</label>
+                <select
+                  value={formData.service}
+                  onChange={handleChange}
+                  className={`w-full px-4 py-3 rounded-lg border ${errors.service ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                >
+                  <option value="">Bitte wählen</option>
+                  {services.map((s) => (
+                    <option key={s.value} value={s.value}>{s.label}</option>
+                  ))}
+                </select>
+                {errors.service && <p className="mt-1 text-sm text-red-600">{errors.service}</p>}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div>
+                  <label className="block text-sm font-medium text-dark-700 mb-3">Wunschdatum *</label>
+                  <select
+                    value={formData.date}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.date ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                  >
+                    <option value="">Bitte wählen</option>
+                    {dates.map((d) => {
+                      const date = new Date(d)
+                      return <option key={d} value={d}>{date.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long' })}</option>
+                    })}
+                  </select>
+                  {errors.date && <p className="mt-1 text-sm text-red-600">{errors.date}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-dark-700 mb-3">Wunschzeit *</label>
+                  <select
+                    value={formData.time}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.time ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                  >
+                    <option value="">Bitte wählen</option>
+                    {timeSlots.map((t) => (
+                      <option key={t} value={t}>{t} Uhr</option>
+                    ))}
+                  </select>
+                  {errors.time && <p className="mt-1 text-sm text-red-600">{errors.time}</p>}
+                </div>
+              </div>
+
+              <div className="flex justify-end reveal">
+                <button type="submit" className="btn-primary">
+                  Weiter <Send className="ml-2 w-5 h-5" />
+                </button>
+              </div>
+            </form>
+          )}
+
+          {step === 2 && (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-dark-700 mb-1">Name *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.name ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                    placeholder="Max Mustermann"
+                    disabled={status === 'submitting'}
+                  />
+                  {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-dark-700 mb-1">E-Mail *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.email ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                    placeholder="max@mustermann.de"
+                    disabled={status === 'submitting'}
+                  />
+                  {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-dark-700 mb-1">Telefon *</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.phone ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                    placeholder="+49 159 05689634"
+                    disabled={status === 'submitting'}
+                  />
+                  {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone}</p>}
+                </div>
+                <div>
+                  <label htmlFor="vehicle" className="block text-sm font-medium text-dark-700 mb-1">Fahrzeugtyp *</label>
+                  <input
+                    type="text"
+                    id="vehicle"
+                    name="vehicle"
+                    value={formData.vehicle}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.vehicle ? 'border-red-500' : 'border-dark-300'} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+                    placeholder="z. B. VW Golf VIII, BMW 3er, Tesla Model 3"
+                    disabled={status === 'submitting'}
+                  />
+                  {errors.vehicle && <p className="mt-1 text-sm text-red-600">{errors.vehicle}</p>}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div>
+                  <label htmlFor="licensePlate" className="block text-sm font-medium text-dark-700 mb-1">Kennzeichen (optional)</label>
+                  <input
+                    type="text"
+                    id="licensePlate"
+                    name="licensePlate"
+                    value={formData.licensePlate}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-lg border border-dark-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    placeholder="SHG-AB 123"
+                    disabled={status === 'submitting'}
+                  />
+                </div>
+              </div>
+
+              <div className="reveal">
+                <label htmlFor="notes" className="block text-sm font-medium text-dark-700 mb-1">Zusätzliche Hinweise</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  value={formData.notes}
+                  onChange={handleChange}
+                  rows={4}
+                  className="w-full px-4 py-3 rounded-lg border border-dark-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                  placeholder="Besondere Wünsche, bekannte Schäden, gewünschter Fertigstellungstermin..."
+                  disabled={status === 'submitting'}
+                />
+              </div>
+
+              <div className="flex items-start gap-3 reveal">
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  name="privacy"
+                  checked={formData.privacy}
+                  onChange={handleChange}
+                  className="mt-1 w-4 h-4 rounded border-dark-300 text-primary-600 focus:ring-primary-500"
+                  disabled={status === 'submitting'}
+                />
+                <label htmlFor="privacy" className="text-sm text-dark-600">
+                  Ich habe die <a href="/datenschutz/" className="text-primary-600 hover:underline">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Terminbuchung zu. *
+                </label>
+                {errors.privacy && <p className="mt-1 text-sm text-red-600 ml-7">{errors.privacy}</p>}
+              </div>
+
+              <div className="flex gap-4 reveal">
+                <button type="button" onClick={() => setStep(1)} className="btn-secondary flex-1">Zurück</button>
+                <button type="submit" disabled={status === 'submitting'} className="btn-primary flex-1">
+                  {status === 'submitting' ? (
+                    <React.Fragment>
+                      <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                      Wird gebucht...
+                    </React.Fragment>
+                  ) : (
+                    <React.Fragment>
+                      <Send className="w-5 h-5 mr-2" />
+                      Termin verbindlich buchen
+                    </React.Fragment>
+                  )}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {status === 'error' && (
+            <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 reveal">
+              <AlertCircle className="w-5 h-5 flex-shrink-0" />
+              <p>Etwas ist schiefgelaufen. Bitte versuche es später erneut oder rufe uns an.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section bg-dark-50">
+        <div className="container text-center">
+          <p className="eyebrow"><span></span>ERST FRAGEN KLÄREN?</p>
+          <h2 className="section-title">Kontakt vor der Buchung</h2>
+          <p className="section-subtitle mx-auto mb-8">Du möchtest erst den Umfang oder die passende Leistung besprechen? Kein Problem – schreib uns oder ruf an.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/kontakt/" className="btn-primary">
+              <Send className="w-5 h-5 mr-2" />
+              Vorhaben besprechen
+            </a>
+            <a href="tel:+4915905689634" className="btn-secondary">
+              Telefonisch klären
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

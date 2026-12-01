@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wagenstolz.de/sitemap.xml
+
+# Disallow admin/test paths
+Disallow: /test/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10
